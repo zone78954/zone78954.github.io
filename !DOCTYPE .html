@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            /* พื้นหลังไล่สีโทนชมพูโรแมนติก */
+            background: linear-gradient(135deg, #ffe1e8 0%, #ffc0cb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* อนิเมชันหัวใจเต้น */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite;
+            display: inline-block;
+        }
+
+        /* อนิเมชันสำหรับกล่องเวลาให้ค่อยๆ ลอยขึ้นมาตอนโหลด */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .time-box {
+            animation: fadeUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        .time-box:nth-child(1) { animation-delay: 0.1s; }
+        .time-box:nth-child(2) { animation-delay: 0.2s; }
+        .time-box:nth-child(3) { animation-delay: 0.3s; }
+        .time-box:nth-child(4) { animation-delay: 0.4s; }
+        .time-box:nth-child(5) { animation-delay: 0.5s; }
+        .time-box:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <main class="max-w-2xl w-full bg-white/60 backdrop-blur-md shadow-2xl rounded-3xl p-6 sm:p-10 border border-white/50 text-center">
+        
+        <!-- ส่วนหัว -->
+        <div class="mb-8 text-rose-500">
+            <svg class="w-16 h-16 mx-auto animate-heartbeat fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <h1 class="text-3xl sm:text-4xl font-semibold mt-4 text-gray-800">เราคบกันมาแล้ว</h1>
+            <p class="text-gray-500 mt-2">ตั้งแต่วันอาทิตย์ที่ 15 กุมภาพันธ์ 2569</p>
+        </div>
+
+        <!-- ส่วนแสดงเวลา -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+            
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="years" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">ปี</div>
+            </div>
+            
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="months" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">เดือน</div>
+            </div>
+            
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="days" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">วัน</div>
+            </div>
+
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="hours" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">ชั่วโมง</div>
+            </div>
+
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="minutes" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">นาที</div>
+            </div>
+
+            <div class="time-box bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                <div id="seconds" class="text-4xl sm:text-5xl font-bold text-rose-500 mb-1">0</div>
+                <div class="text-gray-600 text-sm sm:text-base font-medium">วินาที</div>
+            </div>
+        </div>
+
+        <!-- ส่วนนับถอยหลังวันสำคัญ -->
+        <div class="mt-8 border-t border-pink-200/60 pt-8">
+            <h2 class="text-lg sm:text-xl font-medium text-gray-700 mb-5 flex items-center justify-center gap-2">
+                <span>🗓️</span> นับถอยหลังวันสำคัญ <span>✨</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                
+                <div class="bg-white/60 rounded-2xl p-4 shadow-sm border border-pink-100 flex flex-col items-center justify-center transition-transform hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <div id="anniversaryLabel" class="text-sm text-gray-600 mb-1 font-medium">ครบรอบ 1 ปี</div>
+                    <div class="text-3xl font-bold text-rose-500 my-1"><span id="daysToAnniversary">0</span> <span class="text-lg font-normal text-gray-600">วัน</span></div>
+                    <div class="text-xs text-gray-400">15 กุมภาพันธ์</div>
+                </div>
+                
+                <div class="bg-white/60 rounded-2xl p-4 shadow-sm border border-pink-100 flex flex-col items-center justify-center transition-transform hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <div class="text-sm text-gray-600 mb-1 font-medium">วันเกิดน้ำ 👩🏻</div>
+                    <div class="text-3xl font-bold text-rose-500 my-1"><span id="daysToGfBday">0</span> <span class="text-lg font-normal text-gray-600">วัน</span></div>
+                    <div class="text-xs text-gray-400">22 ธันวาคม</div>
+                </div>
+                
+                <div class="bg-white/60 rounded-2xl p-4 shadow-sm border border-pink-100 flex flex-col items-center justify-center transition-transform hover:-translate-y-1 hover:shadow-md cursor-default">
+                    <div class="text-sm text-gray-600 mb-1 font-medium">วันเกิดเอเชีย 👦🏻</div>
+                    <div class="text-3xl font-bold text-rose-500 my-1"><span id="daysToMyBday">0</span> <span class="text-lg font-normal text-gray-600">วัน</span></div>
+                    <div class="text-xs text-gray-400">3 มกราคม</div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="mt-8 text-sm text-gray-400">
+            Every second with you is a blessing. ❤️
+        </div>
+    </main>
+
+    <script>
+        // กำหนดวันเริ่มต้นที่คบกัน: 15 กุมภาพันธ์ 2026 เวลา 00:00:00 (เดือนใน JS เริ่มจาก 0, ดังนั้น 1 คือกุมภาพันธ์)
+        const startDate = new Date(2026, 1, 15, 0, 0, 0);
+
+        function updateLoveTimer() {
+            const now = new Date();
+            
+            // ตรวจสอบว่าถึงวันเริ่มต้นหรือยัง (กันกรณีเปิดแอปก่อนวันครบรอบ)
+            if (now < startDate) {
+                document.getElementById('years').innerText = '0';
+                document.getElementById('months').innerText = '0';
+                document.getElementById('days').innerText = '0';
+                document.getElementById('hours').innerText = '0';
+                document.getElementById('minutes').innerText = '0';
+                document.getElementById('seconds').innerText = '0';
+                return;
+            }
+
+            // คำนวณความต่างของเวลา
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            let hours = now.getHours() - startDate.getHours();
+            let minutes = now.getMinutes() - startDate.getMinutes();
+            let seconds = now.getSeconds() - startDate.getSeconds();
+
+            // ปรับแก้ค่าวินาที นาที ชั่วโมงที่ติดลบ
+            if (seconds < 0) {
+                minutes--;
+                seconds += 60;
+            }
+            if (minutes < 0) {
+                hours--;
+                minutes += 60;
+            }
+            if (hours < 0) {
+                days--;
+                hours += 24;
+            }
+
+            // ปรับแก้วันและเดือนที่ติดลบ
+            if (days < 0) {
+                months--;
+                // หาวันที่ในเดือนที่แล้วว่ามีกี่วัน แล้วนำมาบวก
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // อัปเดตข้อมูลบนหน้าเว็บ
+            document.getElementById('years').innerText = years;
+            document.getElementById('months').innerText = months;
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+
+            // --- ส่วนคำนวณนับถอยหลังวันสำคัญ ---
+            // เคลียร์เวลาเป็น 00:00:00 เพื่อให้นับจำนวนวันถอยหลังได้แม่นยำ
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); 
+
+            // 1. นับถอยหลังวันครบรอบปี (15 กุมภาพันธ์)
+            let nextAnni = new Date(today.getFullYear(), 1, 15);
+            // ถ้าวันนี้เลยวันครบรอบของปีนี้ไปแล้ว ให้นับข้ามไปปีหน้าเลย
+            if (today > nextAnni) {
+                nextAnni.setFullYear(today.getFullYear() + 1); 
+            }
+            // คำนวณว่าเป็นวันครบรอบกี่ปี แล้วเปลี่ยนข้อความให้อัตโนมัติ
+            let nextAnniYearCount = nextAnni.getFullYear() - startDate.getFullYear();
+            document.getElementById('anniversaryLabel').innerText = `ครบรอบ ${nextAnniYearCount} ปี`;
+            
+            // หาจำนวนวันที่เหลือ
+            let daysToAnni = Math.ceil((nextAnni - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('daysToAnniversary').innerText = daysToAnni;
+
+            // ฟังก์ชันช่วยคำนวณนับถอยหลังวันเกิด
+            function getDaysToNextBirthday(month, day) {
+                let nextBday = new Date(today.getFullYear(), month, day);
+                if (today > nextBday) {
+                    nextBday.setFullYear(today.getFullYear() + 1);
+                }
+                return Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+            }
+
+            // 2. วันเกิดแฟน (22 ธันวาคม -> เดือนใน JS เริ่มนับ 0, ดังนั้นธันวาคมคือ 11)
+            document.getElementById('daysToGfBday').innerText = getDaysToNextBirthday(11, 22);
+
+            // 3. วันเกิดผม (3 มกราคม -> มกราคมคือ 0)
+            document.getElementById('daysToMyBday').innerText = getDaysToNextBirthday(0, 3);
+        }
+
+        // เริ่มทำงานทันที และตั้งให้ทำงานทุกๆ 1 วินาที
+        updateLoveTimer();
+        setInterval(updateLoveTimer, 1000);
+    </script>
+</body>
+</html>
